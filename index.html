@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebak Lagu dari Hum — Challenge Kantor @lingkarkarya.id</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;900&family=Chakra+Petch:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0A0E27;
+    --navy: #0F1B3D;
+    --cyan: #5EDCF4;
+    --pink: #F0A6CA;
+    --yellow: #F4D03F;
+    --lavender: #E2D5F2;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: 355.6mm 200mm; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--void);
+    color: var(--white);
+    font-family: 'Chakra Petch', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* CRT scanlines */
+  body::after {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px);
+    opacity: .35;
+  }
+  /* starfield */
+  .stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .stars span { position: absolute; background: var(--white); border-radius: 50%; opacity: .5; }
+
+  .wrap { max-width: 1300px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
+
+  /* pixel helpers */
+  .pixel-box { border: 3px solid var(--white); box-shadow: 6px 6px 0 0 var(--navy), 9px 9px 0 0 var(--yellow); }
+  .pixel-box-pink { border: 3px solid var(--white); box-shadow: 6px 6px 0 0 var(--navy), 9px 9px 0 0 var(--cyan); }
+  .pixel-text { text-shadow: 3px 3px 0 var(--yellow), 6px 6px 0 var(--navy); }
+  .pixel-text-cyan { text-shadow: 3px 3px 0 var(--cyan), 6px 6px 0 var(--navy); }
+  .pixel-text-pink { text-shadow: 3px 3px 0 var(--pink), 6px 6px 0 var(--navy); }
+
+  .eyebrow {
+    display: inline-block; font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700;
+    letter-spacing: .3em; text-transform: uppercase; color: var(--cyan);
+    border: 2px solid var(--cyan); padding: 8px 16px; margin-bottom: 32px;
+    box-shadow: 4px 4px 0 0 var(--navy);
+  }
+
+  /* HERO */
+  .hero { padding: 100px 0 80px; position: relative; min-height: 80vh; display: flex; align-items: center; }
+  h1 {
+    font-family: 'Tektur', cursive; font-weight: 900;
+    font-size: clamp(48px, 9vw, 110px); line-height: 1.05; letter-spacing: .04em;
+    margin-bottom: 24px;
+  }
+  h1 .neon-cyan { color: var(--cyan); }
+  h1 .neon-pink { color: var(--pink); }
+  h1 .neon-yellow { color: var(--yellow); }
+  .hero-sub {
+    font-size: clamp(15px, 1.5vw, 19px); line-height: 1.8; max-width: 640px; color: var(--lavender);
+  }
+  .hero-sub strong { color: var(--yellow); }
+  .hero-hud {
+    position: absolute; right: 4%; top: 12%; font-family: 'Space Mono', monospace;
+    font-size: 13px; color: var(--cyan); border: 2px dashed var(--cyan); padding: 14px 18px;
+    text-align: center; line-height: 1.9; transform: rotate(2deg);
+  }
+  .hero-hud b { color: var(--pink); font-size: 22px; display: block; }
+
+  /* SECTIONS */
+  .sec { padding: 48px 0; position: relative; page-break-before: always; }
+  .sec:first-of-type { page-break-before: always; }
+  .hero { page-break-after: always; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .sec-num {
+    font-family: 'Tektur', cursive; font-weight: 900; font-size: 44px; color: var(--pink);
+    text-shadow: 3px 3px 0 var(--navy); line-height: 1;
+  }
+  .sec h2 {
+    font-family: 'Tektur', cursive; font-weight: 700;
+    font-size: clamp(24px, 3.2vw, 40px); line-height: 1.15; letter-spacing: .02em;
+    color: var(--white); display: inline;
+  }
+  .sec h2 .c { color: var(--cyan); }
+  .sec h2 .y { color: var(--yellow); }
+  .sec h2 .p { color: var(--pink); }
+
+  /* CARDS */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--navy); border: 3px solid var(--white);
+    box-shadow: 6px 6px 0 0 var(--yellow); padding: 24px 28px;
+  }
+  .card.pink { box-shadow: 6px 6px 0 0 var(--cyan); }
+  .card h3 {
+    font-family: 'Tektur', cursive; font-weight: 700; font-size: 20px; margin-bottom: 12px;
+    color: var(--yellow);
+  }
+  .card.pink h3 { color: var(--cyan); }
+  .card p, .card li { font-size: 15px; line-height: 1.7; }
+  .card ul { padding-left: 20px; }
+  .card li { margin-bottom: 5px; }
+
+  /* TABLE */
+  .tbl-wrap { background: var(--navy); border: 3px solid var(--white); box-shadow: 6px 6px 0 0 var(--pink); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 16px; border-bottom: 2px solid var(--white); }
+  th { font-family: 'Tektur', cursive; color: var(--cyan); background: rgba(94,220,244,.08); letter-spacing: .05em; }
+  tr:last-child td { border-bottom: none; }
+
+  /* SCENE */
+  .scene-item {
+    display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 14px 0;
+    border-bottom: 2px dashed rgba(94,220,244,.3); align-items: baseline;
+  }
+  .scene-item:last-child { border-bottom: none; }
+  .scene-time {
+    font-family: 'Space Mono', monospace; font-weight: 700; font-size: 14px; color: var(--yellow);
+    background: rgba(244,208,63,.1); border: 2px solid var(--yellow); padding: 4px 10px;
+    text-align: center;
+  }
+  .scene-visual { font-size: 15px; }
+  .scene-visual b { color: var(--cyan); }
+  .scene-visual em { display: block; font-style: normal; color: var(--lavender); opacity: .85; font-size: 13px; margin-top: 2px; }
+
+  /* HOOK */
+  .hook-box {
+    background: var(--navy); border: 3px solid var(--white); padding: 28px 32px; margin: 20px 0;
+    box-shadow: 6px 6px 0 0 var(--pink), 12px 12px 0 0 var(--navy); position: relative;
+  }
+  .hook-box::before {
+    content: '>> HOOK UTAMA <<'; position: absolute; top: -14px; left: 24px;
+    font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .2em;
+    color: var(--void); background: var(--yellow); padding: 3px 12px;
+  }
+  .hook-box p { font-family: 'Tektur', cursive; font-weight: 700; font-size: 24px; line-height: 1.4; }
+  .variant-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+  .variant {
+    flex: 1; min-width: 240px; background: var(--navy); border: 2px solid var(--white);
+    box-shadow: 4px 4px 0 0 var(--cyan); padding: 12px 16px; font-size: 13.5px;
+  }
+  .variant b { font-family: 'Tektur', cursive; color: var(--pink); }
+
+  /* CHECKLIST */
+  .check { list-style: none; padding-left: 0 !important; }
+  .check li { padding-left: 34px; position: relative; }
+  .check li::before { content: '[ ]'; position: absolute; left: 0; font-family: 'Space Mono', monospace; color: var(--cyan); font-weight: 700; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 60px 0 80px; page-break-before: auto; }
+  .end-stamp {
+    display: inline-block; font-family: 'Tektur', cursive; font-weight: 900; font-size: 22px;
+    border: 3px solid var(--white); background: var(--navy); padding: 16px 32px;
+    box-shadow: 6px 6px 0 0 var(--pink), 12px 12px 0 0 var(--navy); transform: rotate(-1deg);
+  }
+  .end-stamp .y { color: var(--yellow); }
+  footer .credit { margin-top: 28px; font-size: 14px; color: var(--lavender); }
+  footer a { color: var(--cyan); font-weight: 700; text-decoration: none; }
+
+  /* PRINT */
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; zoom: 0.85; }
+    .stars { display: none !important; }
+    body::after { display: none; }
+    .hero { min-height: auto; padding: 60px 0 40px; }
+    h1 { font-size: 64px; }
+    .hero-sub { font-size: 15px; }
+    .hero-hud { display: none; }
+    .sec { padding: 22px 0; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-num { font-size: 30px; }
+    .sec h2 { font-size: 26px; }
+    .card { padding: 14px 18px; box-shadow: 4px 4px 0 0 var(--yellow); }
+    .card.pink { box-shadow: 4px 4px 0 0 var(--cyan); }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p, .card li { font-size: 12.5px; line-height: 1.55; }
+    .grid2 { gap: 14px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 10px; }
+    .scene-item { padding: 8px 0; gap: 12px; grid-template-columns: 80px 1fr; }
+    .scene-time { font-size: 11px; padding: 2px 6px; }
+    .scene-visual { font-size: 12.5px; }
+    .scene-visual em { font-size: 11px; }
+    .hook-box { padding: 16px 20px; box-shadow: 4px 4px 0 0 var(--pink); }
+    .hook-box p { font-size: 18px; }
+    .variant { padding: 8px 12px; font-size: 11.5px; min-width: 200px; }
+    .wrap { padding: 0 28px; }
+    footer { padding: 30px 0 40px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">>> Challenge Kantor · @lingkarkarya.id <<</span>
+    <h1><span class="neon-cyan">TEBAK</span> <span class="neon-pink">LAGU</span><br><span class="neon-yellow">DARI HUM</span></h1>
+    <p class="hero-sub">Satu orang hum melodi, tim tebak judulnya. <strong>Nyebelin?</strong> Banget — hum orang beda-beda, 90% tebakan meleset. <strong>Seru?</strong> Jauh lebih. Mode 3 ronde, skor dihitung, ketawa nggak dihitung.</p>
+    <div class="hero-hud"><b>3</b>RONDE<br><b>15s</b>PER HUM<br>SKOR<br>= TEPUK TANGAN</div>
+  </section>
+
+  <!-- 01 KONSEP -->
+  <section class="sec" id="konsep">
+    <div class="sec-head"><span class="sec-num">01</span><h2><span class="c">KONSEP</span> SINGKAT</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>CARA MAIN</h3>
+        <ul>
+          <li>1 orang dapat judul lagu rahasia</li>
+          <li>Dia <b>hum melodi</b> tanpa lirik, max 15 detik</li>
+          <li>Tim tebak judul lagunya</li>
+          <li>3 ronde, skor = tebakan bener</li>
+        </ul>
+      </div>
+      <div class="card pink">
+        <h3>KENAPA JUARA</h3>
+        <ul>
+          <li><b>Nyebelin maksimal</b> — hum orang beda-beda, susah banget ditebak</li>
+          <li><b>Universal</b> — semua orang kenal lagu populer</li>
+          <li><b>Nol persiapan</b> — cukup kartu lagu, HP, suara</li>
+          <li><b>Audio-seru</b> — bagus buat konten dengan suara on</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 HOOK -->
+  <section class="sec" id="hook">
+    <div class="sec-head"><span class="sec-num">02</span><h2><span class="y">HOOK</span> &amp; VARIASI</h2></div>
+    <div class="hook-box">
+      <p>"Satu orang hum lagu, tiga orang nebak. Hum-nya beda, tebakannya makin ngaco. Kantor mana nih yang relate?"</p>
+    </div>
+    <div class="variant-row">
+      <div class="variant"><b>A:</b> "Kami main tebak lagu dari hum. Hasilnya: 10 lagu, 2 ketebak, sisanya ketawa."</div>
+      <div class="variant"><b>B:</b> "Hum 'Happy Birthday' aja nggak ada yang bisa ngejawab. Seru parah."</div>
+    </div>
+  </section>
+
+  <!-- 03 PERSIAPAN -->
+  <section class="sec" id="persiapan">
+    <div class="sec-head"><span class="sec-num">03</span><h2><span class="c">PERSIAPAN</span> (10 MENIT)</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>BAHAN</th><th>JUMLAH</th><th>KETERANGAN</th></tr>
+        <tr><td>Kartu lagu</td><td>10–15</td><td>1 judul lagu per kartu, lipat</td></tr>
+        <tr><td>Kertas + spidol</td><td>2–3 lembar</td><td>Buletin skor</td></tr>
+        <tr><td>Timer HP</td><td>1</td><td>15 detik per hum, bunyi pas habis</td></tr>
+        <tr><td>HP kamera</td><td>1</td><td>1080p, landscape 16:9</td></tr>
+        <tr><td>Tripod / buku</td><td>1</td><td>Biar frame stabil</td></tr>
+        <tr><td>Speaker (opsional)</td><td>1</td><td>Buat putar lagu pas reveal</td></tr>
+      </table>
+    </div>
+    <div style="height:18px"></div>
+    <div class="card">
+      <h3>DAFTAR LAGU (POPULER, GAMPANG DIHUM)</h3>
+      <p style="font-size:14px"><b>Happy Birthday · Jingle Bells · Indonesia Raya · Balonku · Cicak di Dinding · Naik Delman · Garuda Pancasila · Potong Bebek Angsa · Satu Satu Aku Sayang Ibu · Pelangi-Pelangi</b></p>
+    </div>
+  </section>
+
+  <!-- 04 NASKAH -->
+  <section class="sec" id="naskah">
+    <div class="sec-head"><span class="sec-num">04</span><h2><span class="y">NASKAH</span> SHOT PER DETIK</h2></div>
+    <div class="card" style="box-shadow:none">
+      <div class="scene-item">
+        <span class="scene-time">0–4s</span>
+        <div class="scene-visual"><b>PEMBUKAAN</b> — host pegang kartu, tunjuk penghum<em>Overlay: TEBAK LAGU DARI HUM · "Kata: Jingle Bells. Hum 15 detik. GO!"</em></div>
+      </div>
+      <div class="scene-item">
+        <span class="scene-time">4–14s</span>
+        <div class="scene-visual"><b>RONDE 1: HUM ANTI-MAINSTREAM</b> — hum-nya nggak jelas, tim garuk-garuk kepala<em>Penebak: "Itu lagu apa sih?! Nada naik turun gitu, apaan?"</em></div>
+      </div>
+      <div class="scene-item">
+        <span class="scene-time">14–19s</span>
+        <div class="scene-visual"><b>TIMER BUNYI + REVEAL</b> — host buka kartu ke kamera<em>"JINGLE BELLS?! Mana miripnya?!" · SFX: buzzer</em></div>
+      </div>
+      <div class="scene-item">
+        <span class="scene-time">19–28s</span>
+        <div class="scene-visual"><b>RONDE 2: KEBALIKAN</b> — hum berikutnya malah kenceng & jelas, langsung ketebak<em>"BALONKU ADA LIMA! GAMPANG BANGET!" · SFX: fanfare</em></div>
+      </div>
+      <div class="scene-item">
+        <span class="scene-time">28–36s</span>
+        <div class="scene-visual"><b>RONDE 3: PLOT TWIST</b> — peserta yang paling cupu hum tiba-tiba bener semua<em>"GILA, DIA JAGOAN TERNYATA!" · slow-mo high five</em></div>
+      </div>
+      <div class="scene-item">
+        <span class="scene-time">36–42s</span>
+        <div class="scene-visual"><b>CLOSING</b> — skor final, host nengok kamera<em>Overlay: SKOR 2/10 · "Tim kamu paling jago hum siapa? Komen!"</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 TEKNIK -->
+  <section class="sec" id="teknik">
+    <div class="sec-head"><span class="sec-num">05</span><h2><span class="c">KAMERA</span>, AUDIO &amp; EDIT</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>KAMERA (16:9)</h3>
+        <ul>
+          <li>HP horizontal, kamera belakang, 1080p</li>
+          <li>Rekam tiap ronde terpisah</li>
+          <li>Close-up wajah pas hum &amp; tebak</li>
+          <li>Kamera deket biar suara jelas</li>
+        </ul>
+      </div>
+      <div class="card pink">
+        <h3>AUDIO &amp; MUSIK</h3>
+        <ul>
+          <li><b>SUARA HUM WAJIB JELAS</b> — ini inti kontennya</li>
+          <li>Matiin AC/kipas biar nggak bising</li>
+          <li>SFX: buzzer, timer, fanfare</li>
+          <li>Musik latar tipis aja (10–15%)</li>
+        </ul>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <h3>EDIT (LANGKAH PER LANGKAH)</h3>
+        <ul>
+          <li>Potong per ronde: pembukaan → hum 1 → reveal → hum 2 → hum 3 → closing</li>
+          <li><b>Subtitle judul lagu</b> pas reveal (pakai font pixel biar nyambung)</li>
+          <li>Zoom punch-in 1.2x pas momen reveal</li>
+          <li>Reaction cut wajah penebak + slow-mo pas plot twist</li>
+          <li>Durasi jaga 30–45 detik</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 CAPTION -->
+  <section class="sec" id="caption">
+    <div class="sec-head"><span class="sec-num">06</span><h2><span class="y">CAPTION</span> &amp; HASHTAG</h2></div>
+    <div class="card">
+      <h3>CAPTION (BENBI — LESS STRESS)</h3>
+      <p style="font-style:italic; font-size:15px">"Hum melodi doang, tebakan meleset semua. Hasilnya: satu kantor ketawa sampai perut sakit.<br><br>Nyebelin? Iya. Tapi justru dari situ tim makin akrab. Kerja keras itu penting, ketawa bareng itu wajib.<br><br>Tim kamu paling jago hum siapa? Cerita di kolom komentar, yuk."</p>
+    </div>
+    <div class="card" style="margin-top:18px; box-shadow:6px 6px 0 0 var(--cyan)">
+      <h3 style="color:var(--cyan)">HASHTAG</h3>
+      <p style="font-size:14px"><b>#TebakLagu #HumChallenge #ChallengeKantor #KerjaSeru #TimKompak #FunAtWork #BehindTheScene #GameKantor</b></p>
+    </div>
+  </section>
+
+  <!-- 07 CEKLIST -->
+  <section class="sec" id="ceklist">
+    <div class="sec-head"><span class="sec-num">07</span><h2><span class="c">CEKLIST</span> SEBELUM TAKE</h2></div>
+    <div class="card">
+      <ul class="check">
+        <li>Kartu lagu nggak kelihatan dari kamera?</li>
+        <li>Penghum udah paham aturan "nggak boleh nyanyi lirik"?</li>
+        <li>Timer 15 detik diset dengan bunyi?</li>
+        <li>Suara sekitar sepi? (AC/kipas matiin — hum harus jelas)</li>
+        <li>Skor dicatat? (kertas + spidol siap)</li>
+        <li>Speaker siap buat reveal lagu? (opsional tapi seru)</li>
+        <li>Cahaya cukup di wajah semua orang?</li>
+        <li>HP full charge &amp; storage cukup?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 NEXT -->
+  <section class="sec" id="next">
+    <div class="sec-head"><span class="sec-num">08</span><h2><span class="y">EPISODE</span> BERIKUTNYA</h2></div>
+    <div class="grid2">
+      <div class="card"><h3>MODE SUSAH</h3><p>5 detik per hum. Dijamin makin kacau.</p></div>
+      <div class="card pink"><h3>MODE KATEGORI</h3><p>Lagu dangdut, lagu barat, atau soundtrack film.</p></div>
+      <div class="card"><h3>MODE REVERSE</h3><p>Kebalikan: putar lagu, tim hum balik ke kamera.</p></div>
+      <div class="card pink"><h3>MODE PENONTON</h3><p>Kasih lagu di caption, minta penonton hum &amp; tag akun.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="end-stamp"><span class="y">NYEBELIN?</span> IYA. <span class="y">SERU?</span> BANGET. 🔥</div>
+    <div class="credit">Dibuat dengan 💛 buat tim <b>Lingkar Karya</b> · <a href="https://instagram.com/lingkarkarya.id" target="_blank">@lingkarkarya.id</a> · <a href="https://lingkarkarya.com" target="_blank">lingkarkarya.com</a></div>
+  </footer>
+</div>
+
+<script>
+  // starfield
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('span');
+    const size = Math.random() * 2.5 + 1;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.opacity = Math.random() * .6 + .2;
+    stars.appendChild(s);
+  }
+</script>
+</body>
+</html>
