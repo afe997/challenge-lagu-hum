@@ -168,33 +168,35 @@
 
   /* PRINT */
   @media print {
-    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; zoom: 0.95; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; zoom: 1.0; }
     .stars { display: none !important; }
     body::after { display: none; }
-    .hero { min-height: auto; padding: 60px 0 40px; }
-    h1 { font-size: 78px; }
-    .hero-sub { font-size: 17px; }
+    .hero { min-height: auto; padding: 36px 0 20px; }
+    h1 { font-size: 88px; }
+    .hero-sub { font-size: 18px; }
     .hero-hud { display: none; }
-    .sec { padding: 26px 0; }
-    .sec-head { margin-bottom: 18px; }
-    .sec-num { font-size: 34px; }
-    .sec h2 { font-size: 30px; }
-    .card { padding: 16px 20px; box-shadow: 4px 4px 0 0 var(--yellow); }
-    .card.pink { box-shadow: 4px 4px 0 0 var(--cyan); }
-    .card h3 { font-size: 18px; margin-bottom: 8px; }
-    .card p, .card li { font-size: 15px; line-height: 1.6; }
-    .grid2 { gap: 14px; }
-    table { font-size: 14px; }
-    th, td { padding: 7px 12px; }
-    .scene-item { padding: 9px 0; gap: 14px; grid-template-columns: 90px 1fr; }
-    .scene-time { font-size: 13px; padding: 3px 8px; }
-    .scene-visual { font-size: 15px; }
-    .scene-visual em { font-size: 13px; }
-    .hook-box { padding: 18px 22px; box-shadow: 4px 4px 0 0 var(--pink); }
-    .hook-box p { font-size: 22px; }
-    .variant { padding: 10px 14px; font-size: 14px; min-width: 220px; }
-    .wrap { padding: 0 32px; }
-    footer { padding: 30px 0 40px; }
+    .sec { padding: 14px 0; }
+    .sec-head { margin-bottom: 12px; }
+    .sec-num { font-size: 36px; }
+    .sec h2 { font-size: 32px; }
+    .card { padding: 10px 16px; box-shadow: 3px 3px 0 0 var(--yellow); }
+    .card.pink { box-shadow: 3px 3px 0 0 var(--cyan); }
+    .card h3 { font-size: 19px; margin-bottom: 5px; }
+    .card p, .card li { font-size: 17px; line-height: 1.45; }
+    .card ul { padding-left: 16px; }
+    .grid2 { gap: 10px; }
+    table { font-size: 16px; }
+    th, td { padding: 5px 9px; }
+    .scene-item { padding: 6px 0; gap: 10px; grid-template-columns: 92px 1fr; }
+    .scene-time { font-size: 14px; padding: 2px 7px; }
+    .scene-visual { font-size: 17px; }
+    .scene-visual em { font-size: 14.5px; }
+    .hook-box { padding: 12px 16px; box-shadow: 3px 3px 0 0 var(--pink); }
+    .hook-box p { font-size: 24px; }
+    .variant { padding: 7px 11px; font-size: 15px; min-width: 210px; }
+    .wrap { padding: 0 24px; }
+    footer { padding: 18px 0 24px; }
+    .end-stamp { font-size: 24px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
